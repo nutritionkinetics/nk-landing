@@ -24,7 +24,7 @@ const jsonLd = {
   alternateName: site.shortName,
   slogan: site.slogan,
   url: site.url,
-  logo: new URL(site.logo.src, site.url).href,
+  logo: new URL(site.logo.png, site.url).href,
   description: site.seo.description,
   sameAs,
   areaServed: { '@type': 'Country', name: 'México' },
@@ -54,6 +54,8 @@ if (import.meta.env.PROD && pendingConfig.length) {
     <meta name="theme-color" content="#FFFAEB" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     <link rel="preload" href={antonWoff2} as="font" type="font/woff2" crossorigin />

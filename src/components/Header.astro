@@ -4,8 +4,9 @@ import Icon from './Icon.astro';
 ---
 <header id="top" class="site-header fixed inset-x-0 top-0 z-50 border-b border-transparent bg-huevo/90 backdrop-blur-md transition-colors">
   <div class="container-nk flex h-16 items-center justify-between gap-4 md:h-20">
-    <a href="#inicio" class="flex shrink-0 items-center" aria-label={`${site.name}, ir al inicio`}>
-      <img src={site.logo.src} alt="" width={site.logo.width} height={site.logo.height} class="h-8 w-auto md:h-10" />
+    <a href="#inicio" class="flex shrink-0 items-center gap-3" aria-label={`${site.name}, ir al inicio`}>
+      <img src={site.logo.icon} alt="" width="40" height="40" class="h-10 w-10 md:h-12 md:w-12" />
+      <span class="font-sub text-[0.95rem] leading-[1.05] uppercase tracking-[0.12em] md:text-[1.05rem]" aria-hidden="true">Nutrition<br />Kinetics</span>
     </a>
 
     <nav aria-label="Principal" class="hidden lg:block">

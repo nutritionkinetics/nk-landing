@@ -28,8 +28,14 @@ export const site = {
     ogImage: '/og.png', // 1200×630. Reemplaza public/og.png con una imagen real de marca.
   },
 
-  /** Logo: archivo en /public. Reemplaza public/logo.svg por el logo oficial. */
-  logo: { src: '/logo.svg', width: 132, height: 40 },
+  /**
+   * Logo (archivos en /public):
+   *  - src:  logo completo (insignia con texto), se usa en el footer.
+   *  - icon: solo el símbolo circular, se usa en el header junto al nombre.
+   *  - png:  versión raster para buscadores (datos estructurados).
+   * Original recibido: brand/logo-original.gif
+   */
+  logo: { src: '/logo.svg', width: 1976, height: 2048, icon: '/logo-icon.svg', png: '/logo-512.png' },
 
   whatsapp: {
     // PENDIENTE: número real con código de país, solo dígitos.

@@ -44,9 +44,9 @@ npm run check           # revisa que el copy no use vocabulario prohibido por la
 
 | # | Pendiente | Dónde |
 |---|---|---|
-| 1 | **Logo** (SVG) | `public/logo.svg` (ajusta `width`/`height` en `site.ts` → `logo`) |
-| 2 | **Favicon** | `public/favicon.svg` |
-| 3 | **Imagen para compartir** (1200×630) | `public/og.png` (la actual es provisional, solo con tipografía) |
+| 1 | ✅ **Logo**: listo. Vectorizado del original (`brand/logo-original.gif`) en `public/logo.svg` (completo), `public/logo-icon.svg` (símbolo) y `public/logo-512.png`. Si tienes el SVG oficial del diseñador, reemplaza esos archivos. | `public/` |
+| 2 | ✅ **Favicon**: listo (`favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`) | `public/` |
+| 3 | **Imagen para compartir** (1200×630): provisional con logo y slogan. Ideal: una foto real de marca. | `public/og.png` |
 | 4 | **Fuentes con licencia** | `public/fonts/GabrielSans-Bold.woff2` y `public/fonts/AgrandirNarrow-Bold.woff2` (ver `public/fonts/LEEME.md`). Se activan solas al hacer build. |
 | 5 | **Número de WhatsApp** | `PUBLIC_WHATSAPP_NUMBER` (ej. `5215512345678`) |
 | 6 | **Instagram** | `PUBLIC_INSTAGRAM_HANDLE` (sin @) |

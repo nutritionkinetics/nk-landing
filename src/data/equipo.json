@@ -1,0 +1,29 @@
+[
+  {
+    "pendiente": true,
+    "nombre": "Nombre pendiente",
+    "rol": "Nutrición deportiva",
+    "credenciales": ["Cédula profesional: pendiente", "Certificaciones: pendiente"],
+    "bio": "Bio pendiente: formación, especialidad, experiencia con atletas y por qué eligió esta profesión (2–3 líneas).",
+    "foto": null,
+    "fotoPlaceholder": "Retrato real, fondo neutro claro (vertical 4:5)"
+  },
+  {
+    "pendiente": true,
+    "nombre": "Nombre pendiente",
+    "rol": "Entrenamiento y fuerza",
+    "credenciales": ["Cédula profesional: pendiente", "Certificaciones: pendiente"],
+    "bio": "Bio pendiente: formación, especialidad, experiencia y enfoque de trabajo (2–3 líneas).",
+    "foto": null,
+    "fotoPlaceholder": "Retrato real, fondo neutro claro (vertical 4:5)"
+  },
+  {
+    "pendiente": true,
+    "nombre": "Nombre pendiente",
+    "rol": "Rol pendiente",
+    "credenciales": ["Credenciales: pendiente"],
+    "bio": "Bio pendiente. Elimina este perfil en src/data/equipo.json si el equipo es de dos personas.",
+    "foto": null,
+    "fotoPlaceholder": "Retrato real, fondo neutro claro (vertical 4:5)"
+  }
+]

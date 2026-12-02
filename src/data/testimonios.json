@@ -1,0 +1,26 @@
+{
+  "mostrarSeccion": true,
+  "items": [
+    {
+      "pendiente": true,
+      "texto": "Testimonio pendiente. Sustituir por una experiencia real, con autorización por escrito de la persona.",
+      "nombre": "Nombre pendiente",
+      "detalle": "Disciplina o perfil · pendiente",
+      "foto": null
+    },
+    {
+      "pendiente": true,
+      "texto": "Testimonio pendiente. Sustituir por una experiencia real, con autorización por escrito de la persona.",
+      "nombre": "Nombre pendiente",
+      "detalle": "Disciplina o perfil · pendiente",
+      "foto": null
+    },
+    {
+      "pendiente": true,
+      "texto": "Testimonio pendiente. Sustituir por una experiencia real, con autorización por escrito de la persona.",
+      "nombre": "Nombre pendiente",
+      "detalle": "Disciplina o perfil · pendiente",
+      "foto": null
+    }
+  ]
+}

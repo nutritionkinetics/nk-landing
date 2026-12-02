@@ -1,0 +1,22 @@
+---
+/** Espacio reservado para una FOTO REAL. Se ve claramente como pendiente. */
+interface Props { label: string; ratio?: string; class?: string; }
+const { label, ratio = '4 / 5', class: className = '' } = Astro.props;
+---
+<div
+  role="img"
+  aria-label={`Espacio reservado para foto: ${label}`}
+  class:list={['ph relative grid place-items-center overflow-hidden rounded-2xl border-2 border-dashed border-verde-sof p-6 text-center', className]}
+  style={`aspect-ratio:${ratio}`}
+>
+  <div class="relative z-10 max-w-[18rem] rounded-xl bg-huevo/95 px-4 py-3">
+    <p class="font-sub text-sm uppercase tracking-[0.14em] text-cafe">Foto pendiente</p>
+    <p class="mt-1 text-sm leading-snug text-verde-nk">{label}</p>
+  </div>
+</div>
+<style>
+  .ph {
+    background-color: var(--color-verde-sof-10);
+    background-image: repeating-linear-gradient(135deg, transparent 0 14px, rgb(110 134 73 / 0.12) 14px 15px);
+  }
+</style>

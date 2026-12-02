@@ -1,0 +1,25 @@
+---
+/**
+ * Fuentes de marca con licencia (Gabriel Sans y Agrandir Narrow).
+ * Se activan AUTOMÁTICAMENTE en el build si los archivos existen en /public/fonts.
+ * Así no se generan errores 404 mientras las fuentes no estén instaladas.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+
+const fonts = [
+  { family: 'Gabriel Sans', file: 'GabrielSans-Bold.woff2', weight: 700, preload: true },
+  { family: 'Agrandir Narrow', file: 'AgrandirNarrow-Bold.woff2', weight: 700, preload: false },
+];
+
+const available = fonts.filter((f) => fs.existsSync(path.join(process.cwd(), 'public', 'fonts', f.file)));
+const css = available
+  .map(
+    (f) => `@font-face{font-family:'${f.family}';src:url('/fonts/${f.file}') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;}`,
+  )
+  .join('');
+---
+{available.filter((f) => f.preload).map((f) => (
+  <link rel="preload" href={`/fonts/${f.file}`} as="font" type="font/woff2" crossorigin />
+))}
+{css && <style is:inline set:html={css} />}

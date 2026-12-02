@@ -1,0 +1,62 @@
+---
+import contenido from '../data/contenido.json';
+import blog from '../data/blog.json';
+import { site, instagramUrl } from '../config/site';
+import SectionHeading from './SectionHeading.astro';
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+const r = contenido.recursos;
+const fmt = new Intl.DateTimeFormat('es-MX', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<section id="recursos" aria-labelledby="recursos-titulo" class="border-t border-linea py-20 md:py-32">
+  <div class="container-nk">
+    <SectionHeading id="recursos-titulo" eyebrow={r.eyebrow} title={r.titulo} intro={r.intro} />
+
+    <ul class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {blog.map((post, i) => {
+        const Tag = post.url ? 'a' : 'div';
+        return (
+          <li data-reveal style={`--reveal-delay:${(i % 3) * 80}ms`}>
+            <article class="h-full">
+              <Tag
+                {...(post.url ? { href: post.url } : {})}
+                class:list={['group flex h-full flex-col rounded-2xl border border-linea p-6 transition-colors md:p-7', post.url && 'hover:border-verde-sof']}
+              >
+                {post.imagen && (
+                  <div class="mb-6"><Photo file={post.imagen} alt="" placeholder="Imagen del artículo" ratio="16 / 9" /></div>
+                )}
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="tag">{post.categoria}</span>
+                  {!post.url && <span class="tag tag-pendiente">Próximamente</span>}
+                </div>
+                <h3 class="font-sub mt-5 text-[1.45rem] uppercase leading-tight tracking-[0.01em] group-hover:text-verde-iki">{post.titulo}</h3>
+                <p class="mt-3 text-[0.95rem] text-verde-nk/90">{post.resumen}</p>
+                <p class="mt-auto pt-6 text-sm text-cafe">
+                  {post.url && <><time datetime={post.fecha}>{fmt.format(new Date(post.fecha))}</time> · </>}
+                  {post.lectura} min de lectura
+                </p>
+              </Tag>
+            </article>
+          </li>
+        );
+      })}
+    </ul>
+
+    <aside
+      aria-labelledby="ig-titulo"
+      class="mt-16 grid gap-8 rounded-2xl border border-verde-nk p-8 md:grid-cols-[1fr_auto] md:items-center md:p-12"
+      data-reveal
+    >
+      <div>
+        <p class="flex items-center gap-2 font-sub uppercase tracking-[0.1em] text-cafe">
+          <Icon name="instagram" class="h-5 w-5 text-verde-sof" /> @{site.instagram.handle}
+        </p>
+        <h3 id="ig-titulo" class="font-display mt-3 text-4xl md:text-5xl">{r.instagramTitulo}</h3>
+        <p class="mt-3 max-w-xl text-verde-nk/90">{r.instagramTexto}</p>
+      </div>
+      <a href={instagramUrl} target="_blank" rel="noopener" class="btn btn-primary">
+        {r.instagramCta} <Icon name="externo" class="h-5 w-5" /><span class="sr-only">(abre en una pestaña nueva)</span>
+      </a>
+    </aside>
+  </div>
+</section>

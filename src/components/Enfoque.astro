@@ -1,0 +1,26 @@
+---
+import contenido from '../data/contenido.json';
+import SectionHeading from './SectionHeading.astro';
+import Icon from './Icon.astro';
+const e = contenido.enfoque;
+---
+<section id="enfoque" aria-labelledby="enfoque-titulo" class="border-t border-linea py-20 md:py-32">
+  <div class="container-nk">
+    <SectionHeading id="enfoque-titulo" eyebrow={e.eyebrow} title={e.titulo} intro={e.intro} />
+
+    <ol class="mt-14 grid gap-px overflow-hidden rounded-2xl border border-linea bg-linea sm:grid-cols-2 lg:grid-cols-4">
+      {e.principios.map((p, i) => (
+        <li class="flex flex-col bg-huevo p-7 md:p-8" data-reveal style={`--reveal-delay:${i * 80}ms`}>
+          <div class="flex items-center justify-between">
+            <span class="font-sub text-4xl text-verde-nk" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span class="grid h-11 w-11 place-items-center rounded-full bg-verde-sof-10 text-verde-iki">
+              <Icon name={p.icono} />
+            </span>
+          </div>
+          <h3 class="font-sub mt-8 text-2xl uppercase tracking-[0.02em]">{p.titulo}</h3>
+          <p class="mt-3 text-[0.975rem] text-verde-nk/90">{p.texto}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

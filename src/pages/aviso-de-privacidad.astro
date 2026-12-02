@@ -1,0 +1,32 @@
+---
+/**
+ * PENDIENTE: reemplazar con el aviso de privacidad redactado/revisado por un profesional
+ * conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP).
+ */
+import Base from '../layouts/Base.astro';
+import { site } from '../config/site';
+---
+<Base title={`Aviso de privacidad | ${site.name}`} description={`Aviso de privacidad de ${site.name}.`} noindex>
+  <main id="contenido" class="container-nk max-w-3xl py-16 md:py-24">
+    <a href="/" class="link-subrayado font-sub uppercase tracking-[0.08em]">← Volver al inicio</a>
+    <h1 class="font-display mt-10 text-5xl md:text-7xl">Aviso de privacidad</h1>
+    <p class="tag tag-pendiente mt-6">Contenido pendiente</p>
+    <div class="mt-8 space-y-5 text-lg text-verde-nk/90">
+      <p>
+        Este es un texto provisional. Aquí debe publicarse el aviso de privacidad integral de {site.name},
+        conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.
+      </p>
+      <p>Como mínimo debe incluir:</p>
+      <ul class="list-disc space-y-2 pl-6">
+        <li>Identidad y domicilio del responsable.</li>
+        <li>Datos personales que se recaban (incluidos datos de salud, si aplica, y su tratamiento como datos sensibles).</li>
+        <li>Finalidades del tratamiento.</li>
+        <li>Transferencias de datos y servicios de terceros (formulario, WhatsApp, analítica).</li>
+        <li>Medios para ejercer los derechos ARCO y revocar el consentimiento.</li>
+        <li>Uso de cookies y tecnologías de rastreo.</li>
+        <li>Procedimiento para comunicar cambios al aviso.</li>
+      </ul>
+      <p class="text-base text-cafe">Última actualización: pendiente.</p>
+    </div>
+  </main>
+</Base>

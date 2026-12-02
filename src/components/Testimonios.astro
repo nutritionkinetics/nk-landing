@@ -1,0 +1,40 @@
+---
+/**
+ * Testimonios: SOLO reales y autorizados. Mientras "pendiente" sea true se muestran como espacio reservado.
+ * Para ocultar la sección completa: "mostrarSeccion": false en src/data/testimonios.json.
+ */
+import contenido from '../data/contenido.json';
+import data from '../data/testimonios.json';
+import SectionHeading from './SectionHeading.astro';
+import Photo from './Photo.astro';
+const t = contenido.testimonios;
+---
+{data.mostrarSeccion && (
+  <section id="testimonios" aria-labelledby="testimonios-titulo" class="border-t border-linea py-20 md:py-32">
+    <div class="container-nk">
+      <SectionHeading id="testimonios-titulo" eyebrow={t.eyebrow} title={t.titulo} intro={t.intro} />
+      <ul class="mt-14 grid gap-5 md:grid-cols-3">
+        {data.items.map((item, i) => (
+          <li data-reveal style={`--reveal-delay:${i * 80}ms`}>
+            <figure class:list={['flex h-full flex-col rounded-2xl p-7 md:p-8', item.pendiente ? 'border-2 border-dashed border-verde-sof' : 'border border-linea']}>
+              {item.pendiente && <span class="tag tag-pendiente self-start">Pendiente</span>}
+              <span class="font-display mt-4 text-6xl leading-none text-verde-sof" aria-hidden="true">“</span>
+              <blockquote class:list={['mt-2 text-lg', item.pendiente ? 'italic text-verde-nk/90' : 'text-verde-nk']}>
+                <p>{item.texto}</p>
+              </blockquote>
+              <figcaption class="mt-auto flex items-center gap-4 pt-8">
+                {item.foto && (
+                  <div class="w-14 shrink-0"><Photo file={item.foto} alt="" placeholder="" ratio="1 / 1" sizes="56px" class="rounded-full" /></div>
+                )}
+                <div>
+                  <p class="font-sub text-lg uppercase">{item.nombre}</p>
+                  <p class="text-sm text-cafe">{item.detalle}</p>
+                </div>
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

@@ -1,0 +1,77 @@
+[
+  {
+    "id": "nutricion-deportiva",
+    "icono": "nutricion",
+    "nombre": "Nutrición deportiva",
+    "para": "Deportistas que buscan mejora de rendimiento",
+    "descripcion": "Alimentación diseñada para tu disciplina, tus cargas de entrenamiento y tu calendario de competencias.",
+    "incluye": [
+      "Evaluación inicial y composición corporal",
+      "Plan de alimentación flexible por fases",
+      "Suplementación responsable, solo con sustento"
+    ],
+    "cta": "Quiero este plan",
+    "mensajeWhatsapp": "Hola, me interesa el plan de Nutrición deportiva de NK.",
+    "precio": null
+  },
+  {
+    "id": "entrenamiento-fuerza",
+    "icono": "fuerza",
+    "nombre": "Entrenamiento y fuerza",
+    "para": "Desde principiantes hasta atletas",
+    "descripcion": "Programación de fuerza con progresión clara y técnica cuidada. Cada sesión tiene un objetivo dentro de tu proceso.",
+    "incluye": [
+      "Programa periodizado según tu nivel",
+      "Guía de técnica y progresión de cargas",
+      "Revisiones y ajustes periódicos"
+    ],
+    "cta": "Quiero este plan",
+    "mensajeWhatsapp": "Hola, me interesa el plan de Entrenamiento y fuerza de NK.",
+    "precio": null
+  },
+  {
+    "id": "atletas-resistencia",
+    "icono": "resistencia",
+    "nombre": "Atletas de resistencia",
+    "para": "Running, ciclismo, triatlón, natación",
+    "descripcion": "Energía e hidratación para entrenamientos largos y para el día de la carrera, con una nutrición que acompaña tu temporada.",
+    "incluye": [
+      "Periodización nutricional por bloques",
+      "Estrategia de hidratación y carbohidratos",
+      "Plan para el día de competencia"
+    ],
+    "cta": "Quiero este plan",
+    "mensajeWhatsapp": "Hola, me interesa el plan para Atletas de resistencia de NK.",
+    "precio": null
+  },
+  {
+    "id": "atletas-combate",
+    "icono": "combate",
+    "nombre": "Atletas de combate",
+    "para": "Box, MMA, jiu-jitsu, judo, lucha",
+    "descripcion": "Llega a tu categoría con un plan anticipado y criterio de salud, con energía para entrenar y recuperarte entre sesiones.",
+    "incluye": [
+      "Planeación del peso de categoría con anticipación",
+      "Recuperación entre sesiones y combates",
+      "Estrategia para pesaje y día de pelea"
+    ],
+    "cta": "Quiero este plan",
+    "mensajeWhatsapp": "Hola, me interesa el plan para Atletas de combate de NK.",
+    "precio": null
+  },
+  {
+    "id": "bienestar-general",
+    "icono": "bienestar",
+    "nombre": "Bienestar general",
+    "para": "Personas en cambio de estilo de vida",
+    "descripcion": "Hábitos sostenibles, alimentación flexible y movimiento a tu ritmo. Sin extremos, con un proceso que puedas mantener.",
+    "incluye": [
+      "Diagnóstico de hábitos y rutina",
+      "Objetivos graduales y medibles",
+      "Acompañamiento y seguimiento continuo"
+    ],
+    "cta": "Quiero este plan",
+    "mensajeWhatsapp": "Hola, me interesa el plan de Bienestar general de NK.",
+    "precio": null
+  }
+]

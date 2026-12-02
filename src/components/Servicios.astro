@@ -1,0 +1,66 @@
+---
+import contenido from '../data/contenido.json';
+import servicios from '../data/servicios.json';
+import { site, whatsappUrl } from '../config/site';
+import SectionHeading from './SectionHeading.astro';
+import Icon from './Icon.astro';
+const s = contenido.servicios;
+const showPricePending = import.meta.env.DEV; // Solo visible en `npm run dev`
+---
+<section id="servicios" aria-labelledby="servicios-titulo" class="border-t border-linea py-20 md:py-32">
+  <div class="container-nk">
+    <SectionHeading id="servicios-titulo" eyebrow={s.eyebrow} title={s.titulo} intro={s.intro} />
+
+    <ul class="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {servicios.map((sv, i) => (
+        <li
+          id={sv.id}
+          class="group flex flex-col rounded-2xl border border-linea bg-huevo p-7 transition-colors hover:border-verde-sof md:p-8"
+          data-reveal
+          style={`--reveal-delay:${(i % 3) * 80}ms`}
+        >
+          <div class="flex items-start justify-between gap-4">
+            <span class="grid h-12 w-12 place-items-center rounded-xl bg-verde-sof-10 text-verde-iki">
+              <Icon name={sv.icono} class="h-6 w-6" />
+            </span>
+            {site.showPrices && sv.precio ? (
+              <p class="font-sub text-xl text-cafe">{sv.precio}</p>
+            ) : showPricePending ? (
+              <span class="tag tag-pendiente" title="Visible solo en desarrollo">Precio pendiente</span>
+            ) : null}
+          </div>
+
+          <h3 class="font-sub mt-6 text-[1.75rem] uppercase leading-tight tracking-[0.01em]">{sv.nombre}</h3>
+          <p class="font-special mt-1 text-sm uppercase tracking-[0.04em] text-cafe">{sv.para}</p>
+          <p class="mt-4 text-verde-nk/90">{sv.descripcion}</p>
+
+          <ul class="mt-5 space-y-2 border-t border-linea pt-5 text-[0.95rem]">
+            {sv.incluye.map((item) => (
+              <li class="flex gap-2.5"><Icon name="check" class="mt-1 h-4 w-4 shrink-0 text-verde-iki" />{item}</li>
+            ))}
+          </ul>
+
+          <a
+            href={whatsappUrl(sv.mensajeWhatsapp)}
+            target="_blank"
+            rel="noopener"
+            class="mt-auto inline-flex items-center gap-2 pt-7 font-sub uppercase tracking-[0.06em] text-verde-iki hover:text-verde-nk"
+          >
+            {sv.cta}<span class="sr-only">: {sv.nombre} (abre WhatsApp)</span>
+            <Icon name="flecha" class="h-5 w-5 transition-transform group-hover:translate-x-1" />
+          </a>
+        </li>
+      ))}
+
+      <li class="flex flex-col justify-between rounded-2xl border-2 border-dashed border-verde-sof p-7 md:p-8" data-reveal>
+        <p class="font-display text-4xl md:text-5xl">Hábitos que se sostienen.</p>
+        <div class="mt-8">
+          <p class="text-verde-nk/90">{s.notaFinal}</p>
+          <a href={whatsappUrl()} target="_blank" rel="noopener" class="btn btn-secondary mt-5">
+            <Icon name="whatsapp" class="h-5 w-5" /> Escríbenos
+          </a>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,93 @@
+{
+  "hero": {
+    "eyebrow": "Amor por la nutrición, pasión por el movimiento.",
+    "titulo": "Tu mejor versión también necesita método.",
+    "subtitulo": "Nutrición deportiva y entrenamiento basados en evidencia, para quienes compiten y para quienes están cambiando su estilo de vida. Un plan personalizado, un proceso claro y acompañamiento real en cada etapa.",
+    "ctaPrincipal": "Agenda por WhatsApp",
+    "ctaSecundario": "Ver servicios",
+    "puntos": ["Basado en evidencia", "Plan personalizado", "Acompañamiento continuo"],
+    "foto": null,
+    "fotoAlt": "Integrante del equipo NK durante una sesión de entrenamiento",
+    "fotoPlaceholder": "Foto real del equipo NK en sesión de entrenamiento o consulta (vertical, mín. 1200 px de ancho)"
+  },
+  "enfoque": {
+    "eyebrow": "Cómo trabajamos",
+    "titulo": "Menos extremos. Más proceso.",
+    "intro": "No buscamos atajos. Trabajamos con método: evaluamos, planeamos, ajustamos y te acompañamos hasta que los hábitos se sostienen por sí solos.",
+    "principios": [
+      {
+        "icono": "evidencia",
+        "titulo": "Evidencia primero",
+        "texto": "Cada recomendación parte de la investigación actual en nutrición y ciencias del ejercicio, aplicada a tu contexto. Si algo no tiene sustento, no entra en tu plan."
+      },
+      {
+        "icono": "proceso",
+        "titulo": "Proceso antes que prisa",
+        "texto": "El progreso se construye semana a semana. Medimos, revisamos y ajustamos con datos, no con urgencia. La constancia pesa más que la intensidad."
+      },
+      {
+        "icono": "plan",
+        "titulo": "Plan personalizado",
+        "texto": "Tu deporte, tu horario, tus gustos y tu historia importan. Diseñamos una alimentación flexible y un entrenamiento que encajen en tu vida real."
+      },
+      {
+        "icono": "acompanamiento",
+        "titulo": "Acompañamiento real",
+        "texto": "No te entregamos un documento y desaparecemos. Damos seguimiento, resolvemos dudas y te explicamos el porqué de cada decisión."
+      }
+    ]
+  },
+  "servicios": {
+    "eyebrow": "Servicios y planes",
+    "titulo": "Un plan para cada forma de moverte.",
+    "intro": "Desde la preparación para tu próxima competencia hasta construir hábitos que duren. Todos los planes inician con una evaluación para entender de dónde partes y a dónde quieres llegar.",
+    "notaFinal": "¿No sabes cuál elegir? Escríbenos y lo definimos juntos en una primera conversación."
+  },
+  "nosotros": {
+    "eyebrow": "Sobre NK",
+    "titulo": "Ciencia aplicada a tu vida real.",
+    "intro": "Nutrition Kinetics nace de una convicción sencilla: la nutrición y el movimiento funcionan mejor cuando se entienden. Por eso explicamos, medimos y acompañamos, con el mismo rigor para una atleta de alto desempeño que para alguien que da sus primeros pasos.",
+    "mision": "Acompañar el proceso de convertirte en tu mejor versión, a través del movimiento, la alimentación y la mejora de hábitos.",
+    "vision": "Ser el espacio de referencia nacional donde personas comunes se vuelven su versión más activa y saludable.",
+    "valores": [
+      { "nombre": "Pasión", "texto": "Nos mueve lo que hacemos, y se nota en cada plan." },
+      { "nombre": "Disciplina", "texto": "Constancia sobre intensidad. Lo que se repite, se construye." },
+      { "nombre": "Compromiso", "texto": "Tu proceso es nuestro proceso, de principio a fin." },
+      { "nombre": "Respeto", "texto": "Por tu cuerpo, tu historia, tus tiempos y tus decisiones." },
+      { "nombre": "Honestidad", "texto": "Te decimos lo que dice la evidencia, aunque no sea lo que está de moda." }
+    ],
+    "equipoTitulo": "Quién está detrás"
+  },
+  "recursos": {
+    "eyebrow": "Blog y recursos",
+    "titulo": "Información clara para decisiones más inteligentes.",
+    "intro": "Artículos y guías breves para entender qué comes, cómo entrenas y por qué funciona.",
+    "instagramTitulo": "Síguenos en Instagram",
+    "instagramTexto": "Carruseles cortos sobre nutrición, entrenamiento y hábitos, explicados con evidencia y sin rodeos.",
+    "instagramCta": "Ver Instagram"
+  },
+  "testimonios": {
+    "eyebrow": "Testimonios",
+    "titulo": "Historias de proceso.",
+    "intro": "Solo publicamos experiencias reales, compartidas con autorización de cada persona."
+  },
+  "contacto": {
+    "eyebrow": "Contacto",
+    "titulo": "Empecemos por una conversación.",
+    "intro": "Cuéntanos tu objetivo y te respondemos para definir el siguiente paso. La primera conversación es para conocernos y entender qué necesitas.",
+    "whatsappTitulo": "¿Prefieres WhatsApp?",
+    "whatsappTexto": "Es la forma más rápida de agendar. Escríbenos y te contestamos en horario de atención.",
+    "objetivos": [
+      "Mejorar mi rendimiento deportivo",
+      "Prepararme para una competencia",
+      "Cambiar mi estilo de vida",
+      "Empezar a entrenar fuerza",
+      "Otro"
+    ],
+    "exito": "¡Gracias! Recibimos tu mensaje y te responderemos pronto.",
+    "error": "No pudimos enviar tu mensaje. Inténtalo de nuevo o escríbenos por WhatsApp."
+  },
+  "footer": {
+    "frase": "Nutrición que se entiende. Movimiento con intención."
+  }
+}

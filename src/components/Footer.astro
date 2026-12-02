@@ -1,0 +1,45 @@
+---
+import contenido from '../data/contenido.json';
+import { site, instagramUrl, whatsappUrl } from '../config/site';
+import Icon from './Icon.astro';
+const year = new Date().getFullYear();
+const redes = [
+  { name: 'Instagram', url: instagramUrl },
+  { name: 'WhatsApp', url: whatsappUrl() },
+  ...site.social.filter((s) => s.url),
+];
+---
+<footer class="border-t border-verde-nk pt-16 pb-10">
+  <div class="container-nk">
+    <div class="grid gap-12 md:grid-cols-12">
+      <div class="md:col-span-6">
+        <img src={site.logo.src} alt={site.name} width={site.logo.width} height={site.logo.height} loading="lazy" class="h-10 w-auto" />
+        <p class="font-display mt-8 text-4xl md:text-5xl">{site.slogan}</p>
+        <p class="font-special mt-4 uppercase tracking-[0.04em] text-cafe">{contenido.footer.frase}</p>
+      </div>
+      <nav aria-label="Secciones" class="md:col-span-3">
+        <h2 class="font-sub text-sm uppercase tracking-[0.14em] text-cafe">Secciones</h2>
+        <ul class="mt-4 space-y-1">
+          {site.nav.map((i) => <li><a href={i.href} class="link-subrayado inline-block py-1.5">{i.label}</a></li>)}
+        </ul>
+      </nav>
+      <div class="md:col-span-3">
+        <h2 class="font-sub text-sm uppercase tracking-[0.14em] text-cafe">Redes</h2>
+        <ul class="mt-4 space-y-1">
+          {redes.map((r) => (
+            <li><a href={r.url} target="_blank" rel="noopener" class="link-subrayado inline-block py-1.5">{r.name}<span class="sr-only"> (abre en una pestaña nueva)</span></a></li>
+          ))}
+        </ul>
+        {site.email && <p class="mt-4"><a href={`mailto:${site.email}`} class="link-subrayado">{site.email}</a></p>}
+      </div>
+    </div>
+
+    <div class="mt-16 flex flex-col gap-3 border-t border-linea pt-6 text-sm text-cafe sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} {site.name}. Todos los derechos reservados.</p>
+      <div class="flex items-center gap-6">
+        <a href="/aviso-de-privacidad" class="link-subrayado">Aviso de privacidad</a>
+        <a href="#inicio" class="inline-flex items-center gap-1 link-subrayado">Volver arriba <Icon name="flecha" class="h-4 w-4 -rotate-90" /></a>
+      </div>
+    </div>
+  </div>
+</footer>

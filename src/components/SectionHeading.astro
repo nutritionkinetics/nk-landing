@@ -1,0 +1,9 @@
+---
+interface Props { eyebrow?: string; title: string; intro?: string; id?: string; align?: 'left' | 'center'; }
+const { eyebrow, title, intro, id, align = 'left' } = Astro.props;
+---
+<header class:list={['max-w-3xl', align === 'center' && 'mx-auto text-center']} data-reveal>
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <h2 id={id} class="font-display mt-3 text-[2.5rem] text-verde-nk sm:text-6xl md:text-7xl">{title}</h2>
+  {intro && <p class="mt-5 text-lg text-verde-nk/90 md:text-xl">{intro}</p>}
+</header>

@@ -1,0 +1,46 @@
+---
+import contenido from '../data/contenido.json';
+import { whatsappUrl } from '../config/site';
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+const h = contenido.hero;
+---
+<section id="inicio" aria-labelledby="hero-titulo" class="pt-28 pb-16 md:pt-36 md:pb-24">
+  <div class="container-nk grid items-end gap-12 md:grid-cols-12 md:gap-10">
+    <div class="md:col-span-7">
+      <p class="eyebrow">{h.eyebrow}</p>
+      <h1 id="hero-titulo" class="font-display mt-5 text-[3.1rem] text-verde-nk sm:text-7xl lg:text-[5.25rem] xl:text-[5.75rem]">
+        {h.titulo}
+      </h1>
+      <p class="mt-6 max-w-xl text-lg text-verde-nk/90 md:text-xl">{h.subtitulo}</p>
+
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a href={whatsappUrl()} target="_blank" rel="noopener" class="btn btn-primary">
+          <Icon name="whatsapp" class="h-5 w-5" /> {h.ctaPrincipal}
+        </a>
+        <a href="#servicios" class="btn btn-secondary">
+          {h.ctaSecundario} <Icon name="flecha" class="h-5 w-5" />
+        </a>
+      </div>
+
+      <ul class="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-t border-linea pt-6" aria-label="Lo que nos distingue">
+        {h.puntos.map((p) => (
+          <li class="font-special flex items-center gap-2 text-[0.95rem] uppercase tracking-[0.04em] text-cafe">
+            <Icon name="check" class="h-4 w-4 text-verde-sof" /> {p}
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="md:col-span-5">
+      <Photo
+        file={h.foto}
+        alt={h.fotoAlt}
+        placeholder={h.fotoPlaceholder}
+        ratio="4 / 5"
+        sizes="(min-width: 768px) 40vw, 100vw"
+        priority
+      />
+    </div>
+  </div>
+</section>

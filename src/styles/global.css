@@ -1,0 +1,111 @@
+@import 'tailwindcss';
+@import '@fontsource/anton/latin-400.css';
+@import '@fontsource-variable/inter/wght.css';
+
+/* =========================================================
+   TOKENS DE MARCA — Nutrition Kinetics
+   Contraste sobre Huevo (#FFFAEB):
+   verde-nk 12.5:1 · cafe 12.6:1 · verde-iki 7.0:1  → aptos para texto
+   verde-sof 4.0:1 → SOLO íconos, bordes, tags con texto oscuro o texto ≥24px
+   ========================================================= */
+@theme {
+  --color-huevo: #fffaeb;
+  --color-verde-nk: #26362d;
+  --color-cafe: #572918;
+  --color-verde-sof: #6e8649;
+  --color-verde-iki: #35621f;
+  /* Derivados para bloques/tags (tintes sobre Huevo, no fondos de sección) */
+  --color-verde-sof-10: #edf0dd;
+  --color-verde-sof-20: #dde3c6;
+  --color-linea: #e3dcc6;
+
+  /* Gabriel Sans y Agrandir se activan solos cuando sus archivos existen en /public/fonts */
+  --font-display: 'Gabriel Sans', 'Anton', 'Arial Narrow', Impact, sans-serif;
+  --font-sub: 'Anton', 'Arial Narrow', Impact, sans-serif;
+  --font-special: 'Agrandir Narrow', 'Inter Variable', 'Arial Narrow', system-ui, sans-serif;
+  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --ease-suave: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-huevo);
+    color: var(--color-verde-nk);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-huevo);
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: var(--color-verde-sof-20); color: var(--color-verde-nk); }
+  :focus-visible {
+    outline: 3px solid var(--color-verde-iki);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  .font-display { font-family: var(--font-display); font-weight: 400; line-height: 1.1; letter-spacing: -0.005em; text-transform: uppercase; }
+  .font-sub { font-family: var(--font-sub); font-weight: 400; letter-spacing: 0.02em; }
+  .font-special { font-family: var(--font-special); font-weight: 700; font-stretch: 85%; }
+
+  .container-nk { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: 1.25rem; }
+  @media (min-width: 768px) { .container-nk { padding-inline: 2rem; } }
+
+  .eyebrow {
+    font-family: var(--font-sub);
+    font-size: 0.875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-cafe);
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    min-height: 3rem; padding: 0.75rem 1.5rem; white-space: nowrap;
+    font-family: var(--font-sub); font-size: 1rem; letter-spacing: 0.06em; text-transform: uppercase;
+    border-radius: 999px; border: 2px solid transparent;
+    transition: background-color .2s, color .2s, border-color .2s, transform .2s var(--ease-suave);
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--color-verde-nk); color: var(--color-huevo); }
+  .btn-primary:hover { background: var(--color-verde-iki); }
+  .btn-secondary { border-color: var(--color-verde-nk); color: var(--color-verde-nk); }
+  .btn-secondary:hover { background: var(--color-verde-iki); border-color: var(--color-verde-iki); color: var(--color-huevo); }
+
+  .tag {
+    display: inline-flex; align-items: center; gap: .375rem;
+    padding: .25rem .75rem; border-radius: 999px;
+    background: var(--color-verde-sof-10); border: 1px solid var(--color-verde-sof);
+    color: var(--color-verde-nk); font-size: .8125rem; font-weight: 600;
+  }
+  .tag-pendiente {
+    background: transparent; border: 1px dashed var(--color-cafe); color: var(--color-cafe);
+    text-transform: uppercase; letter-spacing: .08em; font-size: .6875rem; font-weight: 700;
+  }
+
+  .link-subrayado {
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
+    text-decoration-color: var(--color-verde-sof);
+  }
+  .link-subrayado:hover { color: var(--color-verde-iki); text-decoration-color: currentColor; }
+}
+
+/* Animaciones de entrada: solo con JS activo y sin preferencia de movimiento reducido */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .7s var(--ease-suave), transform .7s var(--ease-suave);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .js [data-reveal].is-visible { opacity: 1; transform: none; }
+}

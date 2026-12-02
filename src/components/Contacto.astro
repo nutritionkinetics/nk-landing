@@ -1,0 +1,128 @@
+---
+/**
+ * Formulario de contacto. El envío se configura en src/config/site.ts (o variables de entorno):
+ *  - "netlify":   Netlify Forms (sin backend; solo funciona desplegado en Netlify).
+ *  - "formspree": POST a PUBLIC_FORM_ENDPOINT (funciona en cualquier hosting, incl. Vercel).
+ *  - "whatsapp":  (por defecto) arma un mensaje con los datos y abre WhatsApp. No guarda datos.
+ */
+import contenido from '../data/contenido.json';
+import { site, whatsappUrl } from '../config/site';
+import SectionHeading from './SectionHeading.astro';
+import Icon from './Icon.astro';
+
+const c = contenido.contacto;
+const { provider, endpoint } = site.form;
+const isNetlify = provider === 'netlify';
+const isFormspree = provider === 'formspree' && !!endpoint;
+const mode = isNetlify ? 'netlify' : isFormspree ? 'formspree' : 'whatsapp';
+const action = isFormspree ? endpoint : isNetlify ? '/?enviado=1#contacto' : undefined;
+
+const field = 'mt-2 block w-full rounded-xl border border-verde-nk/40 bg-huevo px-4 py-3 text-base text-verde-nk placeholder:text-verde-nk/70 transition-colors hover:border-verde-nk focus:border-verde-iki focus:outline-none focus-visible:outline-3 focus-visible:outline-verde-iki';
+const label = 'font-sub text-sm uppercase tracking-[0.1em]';
+---
+<section id="contacto" aria-labelledby="contacto-titulo" class="border-t border-linea py-20 md:py-32">
+  <div class="container-nk grid gap-14 lg:grid-cols-12">
+    <div class="lg:col-span-5">
+      <SectionHeading id="contacto-titulo" eyebrow={c.eyebrow} title={c.titulo} intro={c.intro} />
+
+      <div class="mt-10 rounded-2xl border border-verde-nk p-7" data-reveal>
+        <h3 class="font-sub text-2xl uppercase">{c.whatsappTitulo}</h3>
+        <p class="mt-2 text-verde-nk/90">{c.whatsappTexto}</p>
+        <a href={whatsappUrl()} target="_blank" rel="noopener" class="btn btn-primary mt-5 w-full sm:w-auto">
+          <Icon name="whatsapp" class="h-5 w-5" /> Agenda por WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <form
+      class="contact-form lg:col-span-7"
+      name="contacto"
+      method="POST"
+      action={action}
+      data-mode={mode}
+      data-wa={site.whatsapp.number}
+      data-netlify={isNetlify ? 'true' : undefined}
+      netlify-honeypot={isNetlify ? 'bot-field' : undefined}
+      data-reveal
+    >
+      {isNetlify && <input type="hidden" name="form-name" value="contacto" />}
+      <p class="hidden"><label>No llenar: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+      {isFormspree && <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />}
+
+      <div class="grid gap-6 rounded-2xl border border-linea p-6 sm:grid-cols-2 md:p-10">
+        <div>
+          <label for="nombre" class={label}>Nombre</label>
+          <input id="nombre" name="nombre" type="text" required autocomplete="name" class={field} />
+        </div>
+        <div>
+          <label for="correo" class={label}>Correo</label>
+          <input id="correo" name="correo" type="email" required autocomplete="email" inputmode="email" class={field} />
+        </div>
+        <div class="sm:col-span-2">
+          <label for="objetivo" class={label}>Objetivo</label>
+          <select id="objetivo" name="objetivo" required class={field}>
+            <option value="" disabled selected>Selecciona una opción</option>
+            {c.objetivos.map((o) => <option value={o}>{o}</option>)}
+          </select>
+        </div>
+        <div class="sm:col-span-2">
+          <label for="mensaje" class={label}>Mensaje</label>
+          <textarea id="mensaje" name="mensaje" rows="5" required class={field} placeholder="Cuéntanos tu deporte, tu rutina actual y qué te gustaría lograr."></textarea>
+        </div>
+        <div class="flex items-start gap-3 sm:col-span-2">
+          <input id="privacidad" name="privacidad" type="checkbox" required class="mt-1 h-5 w-5 shrink-0 accent-verde-iki" />
+          <label for="privacidad" class="text-sm text-verde-nk/90">
+            Acepto el <a href="/aviso-de-privacidad" class="link-subrayado">aviso de privacidad</a> y el uso de mis datos para responder a mi solicitud.
+          </label>
+        </div>
+        <div class="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
+          <button type="submit" class="btn btn-primary">
+            {mode === 'whatsapp' ? 'Enviar por WhatsApp' : 'Enviar mensaje'}
+            <Icon name="flecha" class="h-5 w-5" />
+          </button>
+          {mode === 'whatsapp' && <p class="text-sm text-cafe">Se abrirá WhatsApp con tu mensaje listo para enviar.</p>}
+        </div>
+        <p class="form-status hidden rounded-xl px-4 py-3 text-sm sm:col-span-2" role="status" aria-live="polite" data-ok={c.exito} data-error={c.error}></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.contact-form');
+  const status = form?.querySelector<HTMLElement>('.form-status');
+
+  const show = (ok: boolean) => {
+    if (!status) return;
+    status.textContent = ok ? status.dataset.ok! : status.dataset.error!;
+    status.className = `form-status rounded-xl px-4 py-3 text-sm sm:col-span-2 ${ok ? 'bg-verde-sof-10 text-verde-nk' : 'border border-cafe text-cafe'}`;
+  };
+
+  if (new URLSearchParams(location.search).has('enviado')) show(true);
+
+  form?.addEventListener('submit', async (e) => {
+    const mode = form.dataset.mode;
+    const data = new FormData(form);
+    if (mode === 'whatsapp') {
+      e.preventDefault();
+      const text = `Hola, soy ${data.get('nombre')} (${data.get('correo')}).\nObjetivo: ${data.get('objetivo')}\n\n${data.get('mensaje')}`;
+      window.open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+      return;
+    }
+    // Netlify / Formspree: envío sin recargar la página (si falla JS, el form se envía normal).
+    e.preventDefault();
+    const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    btn.disabled = true;
+    try {
+      const res = mode === 'netlify'
+        ? await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data as any).toString() })
+        : await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+      show(res.ok);
+      if (res.ok) form.reset();
+    } catch {
+      show(false);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+</script>

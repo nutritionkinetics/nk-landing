@@ -1,29 +1,28 @@
 [
   {
-    "pendiente": true,
-    "nombre": "Nombre pendiente",
-    "rol": "Nutrición deportiva",
-    "credenciales": ["Cédula profesional: pendiente", "Certificaciones: pendiente"],
-    "bio": "Bio pendiente: formación, especialidad, experiencia con atletas y por qué eligió esta profesión (2–3 líneas).",
+    "pendiente": false,
+    "nombre": "Sofía Gasca Pérez",
+    "rol": "Nutrióloga",
+    "area": "Nutrición deportiva y hábitos",
+    "bio": "Diseña los planes de alimentación de NK con base en evidencia: nutrición deportiva para quienes compiten y alimentación flexible para quienes están construyendo nuevos hábitos.",
+    "credenciales": [
+      { "etiqueta": "Formación", "valor": "Licenciatura en Nutrición, Tec de Monterrey" },
+      { "etiqueta": "Cédula profesional", "valor": "15036542", "url": "https://www.cedulaprofesional.sep.gob.mx/" }
+    ],
     "foto": null,
-    "fotoPlaceholder": "Retrato real, fondo neutro claro (vertical 4:5)"
+    "fotoPlaceholder": "Retrato real de Sofía, fondo neutro claro (vertical 4:5)"
   },
   {
-    "pendiente": true,
-    "nombre": "Nombre pendiente",
-    "rol": "Entrenamiento y fuerza",
-    "credenciales": ["Cédula profesional: pendiente", "Certificaciones: pendiente"],
-    "bio": "Bio pendiente: formación, especialidad, experiencia y enfoque de trabajo (2–3 líneas).",
+    "pendiente": false,
+    "nombre": "Iker Carrasco Quirós",
+    "rol": "Entrenador",
+    "area": "Fuerza y acondicionamiento",
+    "bio": "Programa el entrenamiento de fuerza y acondicionamiento de NK, con progresiones claras, técnica cuidada y una intención definida para cada sesión.",
+    "credenciales": [
+      { "etiqueta": "Certificación", "valor": "CSCS · Certified Strength and Conditioning Specialist (NSCA)" },
+      { "etiqueta": "N.º de certificación", "valor": "7348539673" }
+    ],
     "foto": null,
-    "fotoPlaceholder": "Retrato real, fondo neutro claro (vertical 4:5)"
-  },
-  {
-    "pendiente": true,
-    "nombre": "Nombre pendiente",
-    "rol": "Rol pendiente",
-    "credenciales": ["Credenciales: pendiente"],
-    "bio": "Bio pendiente. Elimina este perfil en src/data/equipo.json si el equipo es de dos personas.",
-    "foto": null,
-    "fotoPlaceholder": "Retrato real, fondo neutro claro (vertical 4:5)"
+    "fotoPlaceholder": "Retrato real de Iker, fondo neutro claro (vertical 4:5)"
   }
 ]

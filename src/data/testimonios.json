@@ -1,26 +1,49 @@
 {
   "mostrarSeccion": true,
+  "resumen": {
+    "calificacion": 5.0,
+    "total": 15,
+    "fuente": "Avena",
+    "profesional": "Sofía Gasca Pérez",
+    "url": "",
+    "nota": "Calificación promedio y número de reseñas publicadas por pacientes en el perfil de Avena. Actualiza estos números cuando cambien."
+  },
   "items": [
     {
-      "pendiente": true,
-      "texto": "Testimonio pendiente. Sustituir por una experiencia real, con autorización por escrito de la persona.",
-      "nombre": "Nombre pendiente",
-      "detalle": "Disciplina o perfil · pendiente",
-      "foto": null
+      "texto": "Excelente nivel de conocimiento nutricional (ciencia, dietas e interpretaciones), recomendada mil por ciento ⭐",
+      "nombre": "Yael",
+      "fecha": "2026-09-01",
+      "fuente": "Avena"
     },
     {
-      "pendiente": true,
-      "texto": "Testimonio pendiente. Sustituir por una experiencia real, con autorización por escrito de la persona.",
-      "nombre": "Nombre pendiente",
-      "detalle": "Disciplina o perfil · pendiente",
-      "foto": null
+      "texto": "Me encantan todos los platillos que pone, y la diversidad de ingredientes. Es increíble el nivel de entendimiento al cliente/paciente. 100% recomendando.",
+      "nombre": "Oswaldo",
+      "fecha": "2026-07-22",
+      "fuente": "Avena"
     },
     {
-      "pendiente": true,
-      "texto": "Testimonio pendiente. Sustituir por una experiencia real, con autorización por escrito de la persona.",
-      "nombre": "Nombre pendiente",
-      "detalle": "Disciplina o perfil · pendiente",
-      "foto": null
+      "texto": "Me ha gustado la atención. Es muy paciente, te explica muy bien todas tus dudas, tanto en la alimentación como en la rutina de ejercicio. Me siento muy bien con el plan de alimentación…",
+      "nombre": "Clara",
+      "fecha": "2026-04-10",
+      "fuente": "Avena"
+    },
+    {
+      "texto": "Es la mejor! Súper amable, empática y atención continua.",
+      "nombre": "Andrea",
+      "fecha": "2026-08-03",
+      "fuente": "Avena"
+    },
+    {
+      "texto": "Es súper amable, te hace sentir muy cómodo y es super profesional",
+      "nombre": "Zuriel",
+      "fecha": "2026-10-20",
+      "fuente": "Avena"
+    },
+    {
+      "texto": "Gran profesional en nutrición",
+      "nombre": "Gabriela",
+      "fecha": "2026-10-23",
+      "fuente": "Avena"
     }
   ]
 }

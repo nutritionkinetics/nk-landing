@@ -55,7 +55,7 @@ npm run check           # revisa que el copy no use vocabulario prohibido por la
 | 9 | **Foto del hero** | `src/data/contenido.json` → `hero.foto` |
 | 10 | **Equipo**: nombres, roles, cédula profesional, bios y retratos | `src/data/equipo.json` |
 | 11 | **Artículos reales** (los actuales son ejemplos) | `src/data/blog.json` |
-| 12 | **Testimonios reales y autorizados** | `src/data/testimonios.json` |
+| 12 | ✅ **Testimonios**: 6 reseñas reales de Avena. Actualiza `resumen` (calificación y total) y agrega el enlace al perfil en `resumen.url` | `src/data/testimonios.json` |
 | 13 | **Aviso de privacidad** (LFPDPPP) | `src/pages/aviso-de-privacidad.astro` |
 | 14 | Precios (opcional) | `src/data/servicios.json` + `showPrices` |
 | 15 | Otras redes y correo (opcional) | `src/config/site.ts` → `social`, `email` |

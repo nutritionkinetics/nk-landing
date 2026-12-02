@@ -5,7 +5,11 @@
     "subtitulo": "Nutrición deportiva y entrenamiento basados en evidencia, para quienes compiten y para quienes están cambiando su estilo de vida. Un plan personalizado, un proceso claro y acompañamiento real en cada etapa.",
     "ctaPrincipal": "Agenda por WhatsApp",
     "ctaSecundario": "Ver servicios",
-    "puntos": ["Basado en evidencia", "Plan personalizado", "Acompañamiento continuo"],
+    "puntos": [
+      "Basado en evidencia",
+      "Plan personalizado",
+      "Acompañamiento continuo"
+    ],
     "foto": null,
     "fotoAlt": "Integrante del equipo NK durante una sesión de entrenamiento",
     "fotoPlaceholder": "Foto real del equipo NK en sesión de entrenamiento o consulta (vertical, mín. 1200 px de ancho)"
@@ -50,11 +54,26 @@
     "mision": "Acompañar el proceso de convertirte en tu mejor versión, a través del movimiento, la alimentación y la mejora de hábitos.",
     "vision": "Ser el espacio de referencia nacional donde personas comunes se vuelven su versión más activa y saludable.",
     "valores": [
-      { "nombre": "Pasión", "texto": "Nos mueve lo que hacemos, y se nota en cada plan." },
-      { "nombre": "Disciplina", "texto": "Constancia sobre intensidad. Lo que se repite, se construye." },
-      { "nombre": "Compromiso", "texto": "Tu proceso es nuestro proceso, de principio a fin." },
-      { "nombre": "Respeto", "texto": "Por tu cuerpo, tu historia, tus tiempos y tus decisiones." },
-      { "nombre": "Honestidad", "texto": "Te decimos lo que dice la evidencia, aunque no sea lo que está de moda." }
+      {
+        "nombre": "Pasión",
+        "texto": "Nos mueve lo que hacemos, y se nota en cada plan."
+      },
+      {
+        "nombre": "Disciplina",
+        "texto": "Constancia sobre intensidad. Lo que se repite, se construye."
+      },
+      {
+        "nombre": "Compromiso",
+        "texto": "Tu proceso es nuestro proceso, de principio a fin."
+      },
+      {
+        "nombre": "Respeto",
+        "texto": "Por tu cuerpo, tu historia, tus tiempos y tus decisiones."
+      },
+      {
+        "nombre": "Honestidad",
+        "texto": "Te decimos lo que dice la evidencia, aunque no sea lo que está de moda."
+      }
     ],
     "equipoTitulo": "Quién está detrás"
   },
@@ -68,8 +87,8 @@
   },
   "testimonios": {
     "eyebrow": "Testimonios",
-    "titulo": "Historias de proceso.",
-    "intro": "Solo publicamos experiencias reales, compartidas con autorización de cada persona."
+    "titulo": "Lo que dicen de nuestro acompañamiento.",
+    "intro": "Reseñas reales que pacientes de nutrición dejaron en Avena, la plataforma donde damos seguimiento a su plan. Las publicamos tal cual."
   },
   "contacto": {
     "eyebrow": "Contacto",

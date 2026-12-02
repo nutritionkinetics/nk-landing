@@ -6,8 +6,16 @@
     "area": "Nutrición deportiva y hábitos",
     "bio": "Diseña los planes de alimentación de NK con base en evidencia: nutrición deportiva para quienes compiten y alimentación flexible para quienes están construyendo nuevos hábitos.",
     "credenciales": [
-      { "etiqueta": "Formación", "valor": "Licenciatura en Nutrición, Tec de Monterrey" },
-      { "etiqueta": "Cédula profesional", "valor": "15036542", "url": "https://www.cedulaprofesional.sep.gob.mx/" }
+      {
+        "etiqueta": "Formación",
+        "valor": "Licenciatura en Nutrición, Tec de Monterrey"
+      },
+      {
+        "etiqueta": "Cédula profesional",
+        "valor": "15036542",
+        "url": "https://cedulaprofesional.sep.gob.mx/",
+        "verificarTexto": "Verificar en SEP"
+      }
     ],
     "foto": null,
     "fotoPlaceholder": "Retrato real de Sofía, fondo neutro claro (vertical 4:5)"
@@ -19,8 +27,16 @@
     "area": "Fuerza y acondicionamiento",
     "bio": "Programa el entrenamiento de fuerza y acondicionamiento de NK, con progresiones claras, técnica cuidada y una intención definida para cada sesión.",
     "credenciales": [
-      { "etiqueta": "Certificación", "valor": "CSCS · Certified Strength and Conditioning Specialist (NSCA)" },
-      { "etiqueta": "N.º de certificación", "valor": "7348539673" }
+      {
+        "etiqueta": "Certificación",
+        "valor": "CSCS · Certified Strength and Conditioning Specialist (NSCA)"
+      },
+      {
+        "etiqueta": "N.º de certificación",
+        "valor": "7348539673",
+        "url": "https://www.nsca.com/certification/certification-resources/certification-verification/",
+        "verificarTexto": "Verificar en NSCA"
+      }
     ],
     "foto": null,
     "fotoPlaceholder": "Retrato real de Iker, fondo neutro claro (vertical 4:5)"

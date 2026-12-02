@@ -58,7 +58,7 @@ const n = contenido.nosotros;
                       {c.valor}
                       {c.url && (
                         <a href={c.url} target="_blank" rel="noopener" class="link-subrayado ml-2 whitespace-nowrap text-verde-iki">
-                          Verificar en SEP<span class="sr-only"> (abre en una pestaña nueva)</span>
+                          {c.verificarTexto ?? 'Verificar'}<span class="sr-only"> (abre en una pestaña nueva)</span>
                         </a>
                       )}
                     </dd>
